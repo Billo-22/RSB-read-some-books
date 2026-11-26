@@ -12,11 +12,12 @@ A web application built with **Flask** to organize a personal collection of book
 
 ## Current Features & Structure
 
-* **Authentication Forms (`forms.py`):** Registration and login forms with field validation and password strength rules.
-* **Routing & App Entry (`app.py`, `routers.py`):** Page routes and application setup.
-* **Templates (`templates/`):** `layout.html`, `home.html`, `about.html`, `login.html`, and `register.html`.
-* **Static Assets (`static/`):** Custom styles (`main.css`) and visual assets/covers.
-
+- **Package & App Entry (`rsb/__init__.py`, `run.py`):** Application setup, database initialization (`SQLAlchemy` with `rsb.db`), and entry point for running the app.
+- **Database Models (`rsb/models.py`):** Relational schema defining `User`, `Book`, and `Category` models with category filtering support (`slug`) and user-book reading status tracking.
+- **Authentication Forms (`rsb/forms.py`):** Registration and login forms with field validation and password strength rules.
+- **Routing (`rsb/routes.py`):** Page routes and request handling across the application.
+- **Templates (`rsb/templates/`):** `layout.html`, `home.html`, `about.html`, `login.html`, and `register.html`.
+- **Static Assets (`rsb/static/`):** Custom styles (`main.css`) and visual assets/covers.
 ## Getting Started Locally
 
 1. **Clone the repository:**
