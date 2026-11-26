@@ -1,0 +1,5 @@
+flaskvenv/
+.venv/
+__pycache__/
+instance/
+*.pyc
