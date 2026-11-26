@@ -1,9 +1,7 @@
-from flask import Flask, render_template, flash, redirect,url_for
-from forms import RegistrationForm, LoginForm
-
-app = Flask(__name__)
-
-app.config['SECRET_KEY']='ee8fe836d35bcf756e2e4319486c3f50609dc906e790a5fb48610b1a338ccee9'
+from flask import render_template, flash, redirect,url_for
+from rsb.models import User, Book, Category
+from rsb.forms import RegistrationForm, LoginForm
+from rsb import app
 
 books = [
     {
@@ -100,8 +98,3 @@ def register():
 def login():
     form = LoginForm()
     return render_template('login.html', title='Login', form=form)
-
-
-
-if __name__ == "__main__":
-    app.run(debug=True)
