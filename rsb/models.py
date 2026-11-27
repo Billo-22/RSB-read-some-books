@@ -1,7 +1,12 @@
 from datetime import datetime
-from rsb import db
+from rsb import db, login_manager
+from flask_login import UserMixin
 
-class User(db.Model):
+@login_manager.user_loader
+def load_user(user_id):
+    return User.query.get(int(user_id))
+
+class User(db.Model, UserMixin):
     id = db.Column(db.Integer, primary_key=True)
     fname = db.Column(db.String(25), nullable=False)
     lname = db.Column(db.String(25), nullable=False)
@@ -13,6 +18,7 @@ class User(db.Model):
 
     def __repr__(self):
         return f"User('{self.fname}', '{self.lname}', '{self.username}', '{self.email}', '{self.image_file})'"
+    
 class Book(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     title = db.Column(db.String(100), nullable=False)
@@ -26,6 +32,7 @@ class Book(db.Model):
 
     def __repr__(self):
         return f"Book('{self.title}', '{self.date_added}')"
+
 class Category(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     name = db.Column(db.String(50), unique=True, nullable=False)
