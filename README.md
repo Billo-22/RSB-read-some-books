@@ -51,7 +51,7 @@ A web application built with **Flask** to organize a personal collection of book
 
 ## Roadmap / Upcoming Additions
 
-* [ ] Database integration and user session handling
+* [x] Database integration and user session handling
 * [ ] Adding, editing, and filtering books by category and reading status
 * [ ] UI polish and screenshots once core flows are complete
 
