@@ -12,12 +12,18 @@ A web application built with **Flask** to organize a personal collection of book
 
 ## Current Features & Structure
 
-- **Package & App Entry (`rsb/__init__.py`, `run.py`):** Application setup, database initialization (`SQLAlchemy` with `rsb.db`), and entry point for running the app.
-- **Database Models (`rsb/models.py`):** Relational schema defining `User`, `Book`, and `Category` models with category filtering support (`slug`) and user-book reading status tracking.
-- **Authentication Forms (`rsb/forms.py`):** Registration and login forms with field validation and password strength rules.
-- **Routing (`rsb/routes.py`):** Page routes and request handling across the application.
-- **Templates (`rsb/templates/`):** `layout.html`, `home.html`, `about.html`, `login.html`, and `register.html`.
+- **Package & App Entry (`rsb/__init__.py`, `run.py`):** Application setup, database initialization (`SQLAlchemy` with `rsb.db`), session management via `Flask-Login` (`LoginManager`), and the entry point for running the app.
+- **Database Models (`rsb/models.py`):** Relational schema defining `User`, `Book`, and `Category` models with category filtering support (`slug`) and user-book reading status tracking. `User` integrates with `Flask-Login` (`UserMixin` and a `user_loader`).
+- **Authentication Forms (`rsb/forms.py`):** Registration and login forms with field validation, password strength rules, and duplicate username/email checks against the database.
+- **Routing (`rsb/routes.py`):** Page routes and request handling, including working authentication flows:
+  - `/register`: creates a user with a hashed password (`werkzeug.security`) and redirects to login.
+  - `/login`: verifies credentials, starts a session with an optional "remember me", and shows success/failure flash messages.
+  - `/logout`: ends the current session.
+  - `/dashboard`: basic user dashboard page (currently displays the username).
+  - Logged-in users are redirected away from the registration page.
+- **Templates (`rsb/templates/`):** `layout.html` (navbar adapts to login state, with an account dropdown for Dashboard and Logout), `home.html`, `about.html`, `login.html`, `register.html`, and `dashboard.html`.
 - **Static Assets (`rsb/static/`):** Custom styles (`main.css`) and visual assets/covers.
+
 ## Getting Started Locally
 
 1. **Clone the repository:**
