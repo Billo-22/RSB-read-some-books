@@ -1,9 +1,9 @@
-from flask import render_template, flash, redirect,url_for
+from flask import render_template, flash, redirect,url_for, request
 from rsb.models import User, Book, Category
-from rsb.forms import RegistrationForm, LoginForm
+from rsb.forms import RegistrationForm, LoginForm, UpdateProfileForm
 from rsb import app, db
 from werkzeug.security import generate_password_hash, check_password_hash
-from flask_login import login_user, current_user, logout_user
+from flask_login import login_user, current_user, logout_user, login_required
 
 books = [
     {
@@ -115,10 +115,11 @@ def login():
         user = User.query.filter_by(email=form.email.data).first()
         if user and check_password_hash(user.password, form.password.data):
             login_user(user, remember=form.remember.data)
-            flash("Logged in successfully!", "success")
-            return redirect(url_for("home"))
+            next_page = request.args.get('next')
+            flash("Logged in successfully!", 'success')
+            return redirect(next_page) if next_page else redirect(url_for("home"))
         else:
-            flash("Failed to login. Please check credentials.", "danger")
+            flash("Failed to login. Please check credentials.", 'danger')
     return render_template('login.html', title='Login', form=form)
 
 @app.route("/logout")
@@ -126,6 +127,17 @@ def logout():
     logout_user()
     return redirect(url_for("home"))
 
-@app.route("/dashboard")
+@app.route("/dashboard", methods=['GET','POST'])
+@login_required
 def dashboard():
-    return render_template('dashboard.html', title='Dashboard')
+    profile_form = UpdateProfileForm()
+    if profile_form.validate_on_submit():
+        current_user.username = profile_form.username.data
+        current_user.email = profile_form.email.data
+        db.session.commit()
+        flash("Your Profile has been updated", 'success')
+        return redirect(url_for('dashboard'))
+    elif request.method == "GET":
+        profile_form.username.data = current_user.username
+        profile_form.email.data = current_user.email
+    return render_template('dashboard.html', title='Dashboard', profile_form=profile_form)
