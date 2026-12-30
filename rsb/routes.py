@@ -1,3 +1,5 @@
+import secrets, os
+from PIL import Image
 from flask import render_template, flash, redirect,url_for, request
 from rsb.models import User, Book, Category
 from rsb.forms import RegistrationForm, LoginForm, UpdateProfileForm
@@ -78,6 +80,16 @@ categories = [
     }
 ]
 
+def saved_pic(form_picture):
+    random_hex = secrets.token_hex(8)
+    _, f_ext = os.path.splitext(form_picture.filename)
+    picture_name = random_hex + f_ext
+    picture_path = os.path.join(app.root_path, 'static/user_pics', picture_name)
+    output_size = (150,150)
+    i = Image.open(form_picture)
+    i = Image.thumbnail(output_size)
+    i.save(picture_path)
+    return picture_name
 
 @app.route('/')
 @app.route('/home')
@@ -132,6 +144,9 @@ def logout():
 def dashboard():
     profile_form = UpdateProfileForm()
     if profile_form.validate_on_submit():
+        if profile_form.picture.data:
+            picture_file = saved_pic(profile_form.picture.data)
+            current_user.image_file = picture_file
         current_user.username = profile_form.username.data
         current_user.email = profile_form.email.data
         db.session.commit()
@@ -140,4 +155,5 @@ def dashboard():
     elif request.method == "GET":
         profile_form.username.data = current_user.username
         profile_form.email.data = current_user.email
-    return render_template('dashboard.html', title='Dashboard', profile_form=profile_form)
+        image_file = url_for('static', filename=f'user_pics/{current_user.image_file}')
+    return render_template('dashboard.html', title='Dashboard', profile_form=profile_form, image_file=image_file)

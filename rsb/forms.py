@@ -1,5 +1,6 @@
 from flask_wtf import FlaskForm
 from wtforms import StringField,PasswordField, SubmitField, BooleanField, ValidationError
+from flask_wtf.file import FileField, FileAllowed
 from wtforms.validators import DataRequired, Length, Email,Regexp,EqualTo
 from rsb.models import User
 from flask_login import current_user
@@ -29,6 +30,7 @@ class LoginForm(FlaskForm):
 
 class UpdateProfileForm(FlaskForm):
     username = StringField('Username', validators=[DataRequired(), Length(min=2, max=25)])
+    picture = FileField('Update profile picture', validators=[FileAllowed(['jpg', 'png'])])
     email = StringField('Email', validators=[DataRequired(), Email()])
     submit = SubmitField('Update')
 

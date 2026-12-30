@@ -1,5 +1,7 @@
 flaskvenv/
 .venv/
 __pycache__/
+flaskvenv_backup/
 instance/
 *.pyc
+requirements-flask.txt
