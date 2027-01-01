@@ -4,4 +4,4 @@ __pycache__/
 flaskvenv_backup/
 instance/
 *.pyc
-requirements-flask.txt
+.env

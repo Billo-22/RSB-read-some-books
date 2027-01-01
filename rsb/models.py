@@ -30,6 +30,7 @@ class Book(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     title = db.Column(db.String(100), nullable=False)
     author = db.Column(db.String(120), nullable=False, default='Unknown')
+    book_type = db.Column(db.String(30), nullable=False, server_default='Unknown')
     cover_image = db.Column(db.String(255), nullable=False, default='default_cover.jpg')
     summary = db.Column(db.Text, nullable=True)
     date_added = db.Column(db.DateTime, nullable=False, default=datetime.utcnow)
