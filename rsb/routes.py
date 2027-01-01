@@ -1,7 +1,7 @@
 import secrets, os
 from PIL import Image
 from flask import render_template, flash, redirect,url_for, request
-from rsb.models import User, Book, Category
+from rsb.models import User, Book, Genre, UserBook
 from rsb.forms import RegistrationForm, LoginForm, UpdateProfileForm
 from rsb import app, db
 from werkzeug.security import generate_password_hash, check_password_hash
